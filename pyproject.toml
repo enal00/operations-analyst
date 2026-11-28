@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "operations-analyst-portfolio"
+version = "0.1.0"
+description = "Portfolio: Operations Analyst (Data & Automation) for Logistics"
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=3.0",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["projects"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.setuptools]
+packages = []

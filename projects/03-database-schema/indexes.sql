@@ -1,0 +1,2 @@
+-- Indexes for query performance on common filters.
+-- (already defined above but kept explicit for clarity.)

@@ -1,0 +1,12 @@
+{
+  "source_rows_total": 10,
+  "expected_clean_rows": 6,
+  "target_clean_rows": 6,
+  "rejects": 3,
+  "target_rejects": 3,
+  "expected_weight": 581.5,
+  "target_weight": 581.5,
+  "expected_checksum": "20b7783e0036991002f3e96a813db1751033ed8add53fa66bfa30e2344562bab",
+  "target_checksum": "20b7783e0036991002f3e96a813db1751033ed8add53fa66bfa30e2344562bab",
+  "ok": true
+}

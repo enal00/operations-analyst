@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Data / DB
+*.db
+*.sqlite
+*.sqlite3
+data/*.out.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env

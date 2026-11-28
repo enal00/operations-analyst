@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Analitik - Logistik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg-subtle: #12121a;
+            --card: #1a1a24;
+            --card-subtle: #242430;
+            --fg: #f0f0f5;
+            --muted: #71717a;
+            --accent: #00d4aa;
+            --border: #30303e;
+            --radius: 12px;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+        @media (max-width: 768px) { .container { padding: 1rem; } }
+
+        /* Nav */
+        nav { background: var(--bg-subtle); padding: 1rem 0; border-bottom: 1px solid var(--border); }
+        .nav-links a { color: var(--muted); text-decoration: none; margin-right: 1rem; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Cards */
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+        .card-header { font-size: 1.1rem; font-weight: 600; color: var(--fg); margin-bottom: 1rem; display: flex; justify-content: between; }
+
+        /* Charts container */
+        .chart-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+
+        /* Stats */
+        .stat { text-align: center; }
+        .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--accent); }
+        .stat-label { color: var(--muted); font-size: 0.875rem; }
+
+        /* Table */
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+
+        /* Responsive */
+        @media (max-width: 640px) { .table-responsive { overflow-x: auto; } }
+    </style>
+</head>
+<body>
+
+<nav class="container">
+    <a href="/" class="nav-links">Dashboard Utama</a>
+    <a href="/api/stats" class="nav-links">Stats API</a>
+</nav>
+
+<div class="container">
+    <header class="mb-6">
+        <h1 class="text-3xl font-bold tracking-tight">Dashboard Analitik</h1>
+        <p class="text-muted mb-4">Analisis data pengiriman logistik</p>
+    </header>
+
+    <!-- Statistik Utama -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="card stat">
+                <div class="stat-number" id="total-shipments">Loading...</div>
+                <div class="stat-label">Total Pengiriman</div>
+            </div>
+            <div class="card stat">
+                <div class="stat-number" id="on-time">Loading...</div>
+                <div class="stat-label">On-Time</div>
+            </div>
+            <div class="card stat">
+                <div class="stat-number" id="late">Loading...</div>
+                <div class="stat-label">Late</div>
+            </div>
+            <div class="card stat">
+                <div class="stat-number" id="avg-weight">Loading...</div>
+                <div class="stat-label">Rata-Rata Berat</div>
+            </div>
+        </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <!-- Carrier Chart -->
+        <div class="card chart-card">
+            <div class="card-header">Performance Carrier</div>
+            <img id="carrier-chart" src="" alt="Carrier Chart" style="width:100%;height:200px;object-fit:contain;">
+        </div>
+        <!-- Weight Distribution -->
+        <div class="card chart-card">
+            <div class="card-header">Distribution Weight</div>
+            <img id="weight-chart" src="" alt="Weight Chart" style="width:100%;height:200px;object-fit:contain;">
+        </div>
+        <!-- Late Alert -->
+        <div class="card chart-card">
+            <div class="card-header">Late Shipment Alert</div>
+            <img id="late-chart" src="" alt="Late Chart" style="width:100%;height:150px;object-fit:contain;">
+        </div>
+    </div>
+
+    <!-- Daily Summary Table -->
+    <div class="card mt-6">
+        <div class="card-header">Riwayat Pengiriman Harian</div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tanggal Janji</th>
+                        <th>Tanggal Terima</th>
+                        <th>Late</th>
+                        <th>Carrier</th>
+                    </tr>
+                </thead>
+                <tbody id="shipment-table">
+                    <!-- Isi akan diisi oleh JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Load data dari API
+    async function loadData() {
+            try {
+                // Ambil stats
+                const statsRes = await fetch('/api/stats');
+                const stats = await statsRes.json();
+
+                document.getElementById('total-shipments').textContent = stats.total || 0;
+                document.getElementById('on-time').textContent = stats.on_time || 0;
+                document.getElementById('late').textContent = stats.late || 0;
+                document.getElementById('avg-weight').textContent = stats.avg_weight || 0;
+
+                // Ambil chart images
+                document.getElementById('carrier-chart').src = stats.carrier_chart;
+                document.getElementById('weight-chart').src = stats.weight_chart;
+                document.getElementById('late-chart').src = stats.late_chart;
+
+                // Isi tabel riwayat
+                const tableBody = document.getElementById('shipment-table');
+                tableBody.innerHTML = '';
+                // Data dari API: total, on_time, late, avg_weight
+                if (stats.daily_summary) {
+                    stats.daily_summary.forEach(ship => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `<td>${ship.promised}</td><td>${ship.delivered}</td><td><span class="late-badge" style="color: var(--accent)">Late</span> : ${ship.late}</td><td>${ship.carrier}</td>`;
+                        tableBody.appendChild(tr);
+                    });
+                } else {
+                    // Temporary placeholder data
+                    const shipments = [
+                        {promised: 'Janji', delivered: 1, late: 'Yes', carrier: 'JNE'},
+                        {promised: 'Janji', delivered: 1, late: 'No', carrier: 'Anteraja'},
+                        {promised: 'Janji', delivered: 1, late: 'No', carrier: 'Sicepat'},
+                    ];
+                    shipments.forEach(s => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `<td>${s.promised}</td><td>${s.delivered}</td><td>${s.late === 'Yes' ? 'Late' : s.late}</td><td>${s.carrier}</td>`;
+                        tableBody.appendChild(tr);
+                    });
+                }
+            } catch (err) {
+                console.error('Gagal load data:', err);
+            }
+        }
+
+        // Inisialisasi saat load
+        window.onload = loadData;
+</script>
+
+<footer class="container mt-8 text-center text-muted small">
+    <p>Dashboard Dibangun untuk Portofolio Operations Analyst</p>
+</footer>
+</body>
+</html>

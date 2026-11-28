@@ -1,0 +1,11 @@
+shipment_id,order_date,destination_city,weight_kg,carrier,status,promised_date,delivered_date,updated_at
+SHP-0001,2026-01-02,Jakarta,120.5,JNE,delivered,2026-01-05,2026-01-05,2026-01-05T10:00:00
+SHP-0002,2026-01-02,Bekasi,45.0,Sicepat,delivered,2026-01-04,2026-01-06,2026-01-06T09:00:00
+SHP-0003,2026-01-03,Bandung,80.0,Anteraja,in_transit,2026-01-06,,2026-01-04T12:00:00
+SHP-0004,2026-01-03,Jakarta,0,Sicepat,cancelled,2026-01-05,,2026-01-03T15:00:00
+SHP-0005,2026-01-04,Surabaya,210.25,JNE,delivered,2026-01-08,2026-01-07,2026-01-07T18:00:00
+SHP-0006,2026-01-04,Bekasi,30.0,JNE,delivered,2026-01-05,2026-01-09,2026-01-09T11:00:00
+SHP-0005,2026-01-04,Surabaya,210.25,JNE,delivered,2026-01-08,2026-01-08,2026-01-08T08:00:00
+SHP-0007,2026-01-05,Medan,95.75,Anteraja,in_transit,2026-01-09,,2026-01-05T14:00:00
+,2026-01-05,Bogor,50.0,Sicepat,delivered,2026-01-06,2026-01-06,2026-01-06T10:00:00
+SHP-0008,2026-01-06,Jakarta,-5.0,JNE,delivered,2026-01-07,2026-01-07,2026-01-07T10:00:00
